@@ -1,0 +1,12 @@
+{
+  "name": "ecomdrive",
+  "description": "EcomDrive plugins for Claude",
+  "owner": { "name": "EcomDrive" },
+  "plugins": [
+    {
+      "name": "ecomdrive",
+      "source": "./plugins/ecomdrive",
+      "description": "Read-only access to your EcomDrive business: orders, sales, profit, products, stock and staff."
+    }
+  ]
+}
