@@ -2,9 +2,22 @@
   "name": "ecomdrive",
   "description": "Ask Claude about your EcomDrive business: orders, sales, profit, products, stock, employees and order issues. Read-only.",
   "version": "1.0.0",
-  "author": { "name": "EcomDrive" },
+  "author": {
+    "name": "EcomDrive"
+  },
   "homepage": "https://ecomdrivebd.com",
-  "keywords": ["ecomdrive", "ecommerce", "orders", "inventory", "bangladesh", "mcp"],
+  "repository": "https://github.com/tanjid/ecomdrive-ai-plugins",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://www.ecomdrivebd.com/privacy-policy",
+  "icon": "./assets/icon.png",
+  "keywords": [
+    "ecomdrive",
+    "ecommerce",
+    "orders",
+    "inventory",
+    "bangladesh",
+    "mcp"
+  ],
   "userConfig": {
     "server_url": {
       "type": "string",

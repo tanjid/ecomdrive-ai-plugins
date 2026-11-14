@@ -2,9 +2,11 @@
 
 Connect AI assistants to your EcomDrive business, read-only. Every client talks to the **Merchant MCP Server** on your EcomDrive server (`https://<your-server>.ecomdrivebd.com/api/v2/mcp`) with a personal MCP token from EcomDrive (All Orders List → MCP connection panel).
 
+> The Merchant MCP Server is rolling out server by server. If the MCP connection panel does not show an `/api/v2/mcp` address yet, your server does not have it.
+
 | Client | How to connect |
 |---|---|
-| **Claude Code** | Plugin (this repo): `claude plugin marketplace add <owner>/ecomdrive-ai-plugins`, then `claude plugin install ecomdrive@ecomdrive` and `/plugin configure ecomdrive@ecomdrive`. Or the one-line command from the panel. |
+| **Claude Code** | Plugin (this repo): `claude plugin marketplace add tanjid/ecomdrive-ai-plugins`, then `claude plugin install ecomdrive@ecomdrive` and `/plugin configure ecomdrive@ecomdrive`. Or the one-line command from the panel. |
 | **Codex CLI / ChatGPT desktop (Codex)** | `export ECOMDRIVE_MCP_TOKEN=aol_…` then `codex mcp add ecomdrive --url https://<your-server>.ecomdrivebd.com/api/v2/mcp --bearer-token-env-var ECOMDRIVE_MCP_TOKEN` |
 | **ChatGPT (web)** | Not yet: ChatGPT accepts only OAuth sign-in for public plugins, not tokens. Planned (phase 2): "Sign in with EcomDrive" through Clerk and one address for all servers. |
 | **claude.ai / Claude Desktop connectors** | Same as ChatGPT web: needs the OAuth sign-in from phase 2. |

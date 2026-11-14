@@ -5,7 +5,7 @@ Ask Claude about your EcomDrive business in plain language: today's orders, deli
 ## Install in Claude Code
 
 ```bash
-claude plugin marketplace add <owner>/ecomdrive-ai-plugins
+claude plugin marketplace add tanjid/ecomdrive-ai-plugins
 claude plugin install ecomdrive@ecomdrive
 ```
 
@@ -26,4 +26,4 @@ claude mcp add --transport http ecomdrive https://portal.ecomdrivebd.com/api/v2/
 
 ## Privacy and access
 
-The token reads one Business with your own EcomDrive permissions, which are rechecked on every request. Cost and profit appear only if you may see financial data. Customer phone numbers are masked and addresses are never returned. Tokens expire after 90 days and can be revoked in the same panel at any time.
+The token reads one Business with your own EcomDrive permissions, which are rechecked on every request. Cost and profit appear only if you may see financial data. Customer phone numbers are masked and addresses are never returned. Tokens expire after 90 days and can be revoked in the same panel at any time. Privacy policy: https://www.ecomdrivebd.com/privacy-policy
