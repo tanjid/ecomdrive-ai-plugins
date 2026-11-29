@@ -6,7 +6,7 @@ Connect AI assistants to your EcomDrive business, read-only. Every client talks 
 
 | Client | Auth | How to connect |
 |---|---|---|
-| **Claude Code** | Personal MCP token (`aol_…`) | Plugin (this repo): `claude plugin marketplace add tanjid/ecomdrive-ai-plugins`, then `claude plugin install ecomdrive@ecomdrive` and `/plugin configure ecomdrive@ecomdrive`. Or copy the one-line command from the MCP panel. |
+| **Claude Code** | OAuth 2.1 (or personal token via CLI) | Plugin (this repo): `claude plugin marketplace add tanjid/ecomdrive-ai-plugins`, then `claude plugin install ecomdrive@ecomdrive` and sign in via `/mcp`. Or copy the one-line token command from EcomDrive's MCP panel. |
 | **Codex CLI / Codex app** | Personal MCP token (`aol_…`) | `export ECOMDRIVE_MCP_TOKEN=aol_…` then `codex mcp add ecomdrive --url https://<your-server>.ecomdrivebd.com/api/v2/mcp --bearer-token-env-var ECOMDRIVE_MCP_TOKEN` |
 | **Claude (`claude.ai` / Desktop)** | OAuth 2.1 (Sign in with EcomDrive via Clerk) | Remote MCP connector URL: `https://app.ecomdrivebd.com/api/v2/mcp` |
 | **ChatGPT (Apps Directory)** | OAuth 2.1 (Sign in with EcomDrive via Clerk) | Remote MCP server package in [`chatgpt/`](./chatgpt/) pointing to `https://app.ecomdrivebd.com/api/v2/mcp` |

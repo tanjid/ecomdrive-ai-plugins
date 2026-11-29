@@ -9,19 +9,16 @@ claude plugin marketplace add tanjid/ecomdrive-ai-plugins
 claude plugin install ecomdrive@ecomdrive
 ```
 
-Then run `/plugin configure ecomdrive@ecomdrive` in a Claude Code session and paste two values from EcomDrive (All Orders List → MCP connection panel):
-
-1. **EcomDrive MCP URL**, for example `https://portal.ecomdrivebd.com/api/v2/mcp`
-2. **EcomDrive MCP token** (starts with `aol_`; shown once when you create it)
+When prompted (or via `/mcp`), sign in with your EcomDrive account (OAuth 2.1). Your requests are routed automatically to your Business's EcomDrive server.
 
 Check the connection with `/mcp`: `ecomdrive` should show as connected.
 
-## Without the plugin
+## Personal token option (without the plugin)
 
-The same panel has a **Copy Claude Code command** button that connects in one step:
+If you prefer a personal 90-day MCP token (`aol_…`), EcomDrive's All Orders List → MCP connection panel has a **Copy Claude Code command** button:
 
 ```bash
-claude mcp add --transport http ecomdrive https://portal.ecomdrivebd.com/api/v2/mcp --header "Authorization: Bearer aol_…"
+claude mcp add --transport http ecomdrive https://<your-server>.ecomdrivebd.com/api/v2/mcp --header "Authorization: Bearer aol_…"
 ```
 
 ## Privacy and access

@@ -2,10 +2,7 @@
   "mcpServers": {
     "ecomdrive": {
       "type": "http",
-      "url": "${user_config.server_url}",
-      "headers": {
-        "Authorization": "Bearer ${user_config.mcp_token}"
-      }
+      "url": "https://app.ecomdrivebd.com/api/v2/mcp"
     }
   }
 }

@@ -17,20 +17,5 @@
     "inventory",
     "bangladesh",
     "mcp"
-  ],
-  "userConfig": {
-    "server_url": {
-      "type": "string",
-      "title": "EcomDrive MCP URL",
-      "description": "Copy it from EcomDrive: All Orders List, MCP connection panel. It looks like https://portal.ecomdrivebd.com/api/v2/mcp.",
-      "required": true
-    },
-    "mcp_token": {
-      "type": "string",
-      "title": "EcomDrive MCP token",
-      "description": "A personal token from the same panel (starts with aol_). It reads one Business with your permissions and expires after 90 days.",
-      "sensitive": true,
-      "required": true
-    }
-  }
+  ]
 }
