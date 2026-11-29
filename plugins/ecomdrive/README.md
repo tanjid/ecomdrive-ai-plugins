@@ -1,6 +1,6 @@
 # EcomDrive for Claude
 
-Ask Claude about your EcomDrive business in plain language: today's orders, delivered and returned counts, sales and profit for a period, best-selling products, low stock, employee rankings, or why a particular order is stuck. Everything is read-only: Claude can look, but it cannot approve, cancel or edit anything.
+Ask Claude about your EcomDrive business in plain language: today's orders, delivered and returned counts, sales and profit for a period, best-selling products, low stock, or why a particular order is stuck. Everything is read-only: Claude can look, but it cannot approve, cancel or edit anything.
 
 ## Install in Claude Code
 

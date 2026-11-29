@@ -1,8 +1,9 @@
 {
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
     "ecomdrive": {
-      "url": "https://app.ecomdrivebd.com/api/v2/mcp",
-      "transport": "streamable-http"
+      "type": "streamable-http",
+      "url": "https://app.ecomdrivebd.com/api/v2/mcp"
     }
   }
 }

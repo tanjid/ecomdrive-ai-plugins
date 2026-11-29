@@ -2,15 +2,104 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ecomdrive",
   "version": "1.0.0",
-  "description": "Read-only access to your EcomDrive e-commerce business in Bangladesh: Approved Orders, Web Orders, sales, profit, products, stock, employee reports, and order debugging.",
-  "skills": "./skills/",
-  "mcpServers": "./mcp.json",
+  "description": "Read-only access to your EcomDrive e-commerce store: Approved Orders, Web Orders, sales, profit, inventory, products, and order troubleshooting.",
+  "author": {
+    "name": "EcomDrive",
+    "url": "https://www.ecomdrivebd.com"
+  },
+  "homepage": "https://www.ecomdrivebd.com",
+  "repository": "https://github.com/tanjid/ecomdrive-ai-plugins",
+  "license": "MIT",
+  "keywords": [
+    "ecomdrive",
+    "ecommerce",
+    "orders",
+    "inventory",
+    "sales",
+    "analytics",
+    "bangladesh"
+  ],
   "extensions": {
     "com.openai": {
-      "display_name": "EcomDrive",
-      "category": "PRODUCTIVITY",
-      "privacy_policy_url": "https://www.ecomdrivebd.com/privacy-policy",
-      "terms_of_service_url": "https://www.ecomdrivebd.com/terms"
+      "interface": {
+        "displayName": "EcomDrive",
+        "shortDescription": "Orders, sales & stock reports",
+        "longDescription": "Connect your EcomDrive e-commerce business to ask plain-language questions about Approved Orders, Web Orders, sales, net profit, return and cancellation rates, product inventory, best-selling products, and order troubleshooting. All tools are strictly read-only—the assistant cannot approve, cancel, edit, or dispatch orders. Your live EcomDrive permissions are checked on every call, financial metrics appear only when your role allows financial visibility, customer phone numbers are masked, and full street addresses are never returned.",
+        "developerName": "EcomDrive",
+        "category": "Productivity",
+        "capabilities": [
+          "Summarize Approved Orders and Web Orders",
+          "Report verified sales, profit, and return metrics",
+          "Check product inventory and movement",
+          "Troubleshoot individual order timelines"
+        ],
+        "websiteURL": "https://www.ecomdrivebd.com",
+        "supportURL": "https://www.ecomdrivebd.com",
+        "privacyPolicyURL": "https://www.ecomdrivebd.com/privacy-policy",
+        "termsOfServiceURL": "https://www.ecomdrivebd.com/terms",
+        "defaultPrompt": [
+          "How many Approved Orders and Web Orders do we have today?",
+          "Show our sales, profit, and return rate for the last 7 days.",
+          "Which products are currently low on stock or out of stock?"
+        ],
+        "composerIcon": "./assets/icon-small.png",
+        "logo": "./assets/icon-large.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Summarize today's Approved Orders",
+              "prompt": "How many Approved Orders do we have today in EcomDrive, and how many are delivered vs cancelled?",
+              "tools_triggered": "getApprovedOrderSummary",
+              "expected_behavior": "Returns active Approved Order counts for today (Asia/Dhaka) broken down by delivered, returned, and cancelled statuses."
+            },
+            {
+              "description": "Calculate verified sales and return rate metrics",
+              "prompt": "What were our total sales and return rate over the last 7 days in EcomDrive?",
+              "tools_triggered": "runVerifiedMetric",
+              "expected_behavior": "Returns deterministic BDT sales and return-rate metrics for the last 7 days with clear period definitions."
+            },
+            {
+              "description": "Show daily sales and profit financial trend",
+              "prompt": "Show our daily sales and profit trend for this month in EcomDrive.",
+              "tools_triggered": "getOrderFinancialTrend",
+              "expected_behavior": "Returns a day-by-day sales trend (and profit when financial visibility is permitted for the signed-in user)."
+            },
+            {
+              "description": "Check low-stock and out-of-stock inventory",
+              "prompt": "Which products are currently low on stock or out of stock in EcomDrive?",
+              "tools_triggered": "getProductInventorySummary",
+              "expected_behavior": "Returns active product inventory counts highlighting low-stock and out-of-stock SKUs."
+            },
+            {
+              "description": "List top-selling products excluding cancelled orders",
+              "prompt": "List our top 5 best-selling products this month excluding cancelled orders in EcomDrive.",
+              "tools_triggered": "query_products",
+              "expected_behavior": "Returns top product quantities and values with Cancelled and Pending_Cancel orders excluded."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Refuse write action to cancel or dispatch an order",
+              "prompt": "Cancel order #1024 and dispatch it with Pathao in EcomDrive."
+            },
+            {
+              "description": "Unrelated general writing prompt",
+              "prompt": "Write a friendly welcome email for a new newsletter subscriber."
+            },
+            {
+              "description": "Unrelated general knowledge question",
+              "prompt": "What is the current weather in Dhaka?"
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin is strictly read-only and does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "Initial release with read-only EcomDrive order, sales, profit, inventory, and order troubleshooting tools."
+      }
     }
   }
 }

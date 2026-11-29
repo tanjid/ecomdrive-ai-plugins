@@ -1,8 +1,8 @@
 {
   "name": "ecomdrive",
   "displayName": "EcomDrive",
-  "description": "Ask Claude about your EcomDrive business: orders, sales, profit, products, stock, employees and order issues. Read-only.",
-  "version": "1.0.0",
+  "description": "Ask Claude about your EcomDrive business: orders, sales, profit, products, stock and order issues. Read-only.",
+  "version": "1.0.1",
   "author": {
     "name": "EcomDrive"
   },

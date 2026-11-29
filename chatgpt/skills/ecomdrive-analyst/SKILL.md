@@ -1,6 +1,6 @@
 ---
 name: ecomdrive-analyst
-description: Answer questions about the user's EcomDrive business (orders, sales, profit, returns, products, stock, employees, a specific order) with the EcomDrive MCP tools. Use whenever the user asks about their shop's numbers, orders, customers' orders, products or staff performance.
+description: Answer questions about the user's EcomDrive business (orders, sales, profit, returns, products, stock, a specific order) with the EcomDrive MCP tools. Use whenever the user asks about their shop's numbers, orders, products or inventory.
 ---
 
 # EcomDrive business analyst
@@ -25,7 +25,6 @@ Use the `ecomdrive` MCP tools to answer from the user's live EcomDrive data. The
 | Stock, low stock, out of stock | `getProductInventorySummary` |
 | A product by name | `searchProductByName` first, then use its `productId` |
 | Approved vs Web Order quantities per product | `getProductMovementSummary` |
-| Staff ranking | `getEmployeeOrderReport`; per product: `getProductOrdersByEmployee` |
 | Why is this order stuck / what happened to it? | `debugOrderIssue` (Approved Order) or `debugWebOrderIssue` (Web Order) |
 | List individual orders (by date, status, courier, district, invoice) | `query_orders` |
 | Best sellers and product totals over the same filters | `query_products` |
