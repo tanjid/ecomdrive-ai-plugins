@@ -1,14 +1,18 @@
 {
   "name": "ecomdrive",
+  "displayName": "EcomDrive",
   "description": "Ask Claude about your EcomDrive business: orders, sales, profit, products, stock, employees and order issues. Read-only.",
   "version": "1.0.0",
   "author": {
     "name": "EcomDrive"
   },
-  "homepage": "https://ecomdrivebd.com",
+  "homepage": "https://www.ecomdrivebd.com",
   "repository": "https://github.com/tanjid/ecomdrive-ai-plugins",
+  "documentationUrl": "https://github.com/tanjid/ecomdrive-ai-plugins#readme",
+  "supportUrl": "https://github.com/tanjid/ecomdrive-ai-plugins/issues",
   "license": "MIT",
   "privacyPolicyUrl": "https://www.ecomdrivebd.com/privacy-policy",
+  "termsOfServiceUrl": "https://www.ecomdrivebd.com/terms",
   "icon": "./assets/icon.png",
   "keywords": [
     "ecomdrive",
