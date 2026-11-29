@@ -1,28 +1,48 @@
-# EcomDrive AI plugins
+# EcomDrive AI Plugins
 
-Connect AI assistants to your EcomDrive business, read-only. Every client talks to the **Merchant MCP Server** on your EcomDrive server (`https://<your-server>.ecomdrivebd.com/api/v2/mcp`) with a personal MCP token from EcomDrive (All Orders List → MCP connection panel).
+Connect AI assistants to your EcomDrive business, read-only. Every client talks to EcomDrive's **Merchant MCP Server** (`/api/v2/mcp`).
 
-> The Merchant MCP Server is rolling out server by server. If the MCP connection panel does not show an `/api/v2/mcp` address yet, your server does not have it.
+> The Merchant MCP Server is rolling out server by server. For personal tokens, check your All Orders List → MCP connection panel for your host's `/api/v2/mcp` address. For OAuth sign-in (`claude.ai` and ChatGPT), use the unified endpoint `https://app.ecomdrivebd.com/api/v2/mcp` (accounts on other EcomDrive servers are relayed automatically).
 
-| Client | How to connect |
-|---|---|
-| **Claude Code** | Plugin (this repo): `claude plugin marketplace add tanjid/ecomdrive-ai-plugins`, then `claude plugin install ecomdrive@ecomdrive` and `/plugin configure ecomdrive@ecomdrive`. Or the one-line command from the panel. |
-| **Codex CLI / ChatGPT desktop (Codex)** | `export ECOMDRIVE_MCP_TOKEN=aol_…` then `codex mcp add ecomdrive --url https://<your-server>.ecomdrivebd.com/api/v2/mcp --bearer-token-env-var ECOMDRIVE_MCP_TOKEN` |
-| **ChatGPT (web)** | Not yet: ChatGPT accepts only OAuth sign-in for public plugins, not tokens. Planned (phase 2): "Sign in with EcomDrive" through Clerk and one address for all servers. |
-| **claude.ai / Claude Desktop connectors** | Same as ChatGPT web: needs the OAuth sign-in from phase 2. |
+| Client | Auth | How to connect |
+|---|---|---|
+| **Claude Code** | Personal MCP token (`aol_…`) | Plugin (this repo): `claude plugin marketplace add tanjid/ecomdrive-ai-plugins`, then `claude plugin install ecomdrive@ecomdrive` and `/plugin configure ecomdrive@ecomdrive`. Or copy the one-line command from the MCP panel. |
+| **Codex CLI / Codex app** | Personal MCP token (`aol_…`) | `export ECOMDRIVE_MCP_TOKEN=aol_…` then `codex mcp add ecomdrive --url https://<your-server>.ecomdrivebd.com/api/v2/mcp --bearer-token-env-var ECOMDRIVE_MCP_TOKEN` |
+| **Claude (`claude.ai` / Desktop)** | OAuth 2.1 (Sign in with EcomDrive via Clerk) | Remote MCP connector URL: `https://app.ecomdrivebd.com/api/v2/mcp` |
+| **ChatGPT (Apps Directory)** | OAuth 2.1 (Sign in with EcomDrive via Clerk) | Remote MCP server package in [`chatgpt/`](./chatgpt/) pointing to `https://app.ecomdrivebd.com/api/v2/mcp` |
 
 ## What the assistant can read
 
-Approved Order, Web Order, inventory and product-movement summaries, verified sales/profit/return metrics, the financial trend, employee reports, product search, order debugging, and lists of individual orders and product totals. It cannot change anything. Each call runs with the token owner's own EcomDrive permissions; cost and profit appear only for users allowed to see financial data, phone numbers are masked, and addresses are never returned.
+13 strictly read-only tools covering Approved Order summaries, Web Order lead summaries, product inventory and movement summaries, product search by name/SKU, verified sales/profit/return/cancellation/conversion metrics, daily/weekly financial trends, employee order performance reports, product orders by employee, Approved/Web Order debugging, and filtered `query_orders` / `query_products` lists.
 
-## Layout
+It cannot approve, cancel, edit, or dispatch anything. Each call runs with the caller's own live EcomDrive permissions; cost and profit appear only when the user has financial visibility, customer phone numbers are masked, and full street addresses are never returned.
 
+## Repository layout
+
+```text
+.claude-plugin/marketplace.json            Claude Code marketplace manifest
+plugins/ecomdrive/                         Claude Code plugin bundle
+  .claude-plugin/plugin.json               Manifest (prompts for MCP URL and token)
+  .mcp.json                                Remote MCP server config (HTTP, Bearer token)
+  assets/icon.png                          512x512 plugin icon
+  skills/ecomdrive-analyst/SKILL.md        EcomDrive domain terms & tool routing skill
+chatgpt/                                   ChatGPT Apps Directory package source
+  plugin.json                              Agent Plugins v1.0.0 manifest
+  mcp.json                                 Remote MCP server (https://app.ecomdrivebd.com/api/v2/mcp)
+  chatgpt-app-submission.json              OpenAI tool safety annotations & justifications
+  assets/                                  512x512 & 128x128 icons
+  skills/ecomdrive-analyst/SKILL.md        Analyst skill for OAuth sign-in
+  build-zip.sh                             Builds dist/ecomdrive-chatgpt-plugin.zip
+docs/DIRECTORY-SUBMISSION.md               Submission copy, golden prompts & rollout checklist
 ```
-.claude-plugin/marketplace.json        Claude Code marketplace
-plugins/ecomdrive/
-  .claude-plugin/plugin.json           manifest; asks for the MCP URL and token at install
-  .mcp.json                            the remote MCP server (HTTP, Bearer token)
-  skills/ecomdrive-analyst/SKILL.md    EcomDrive terms and which tool answers which question
-```
 
-Validate with `claude plugin validate ./plugins/ecomdrive --profile directory`.
+## Validation & packaging
+
+```bash
+# Validate Claude Code plugin for Anthropic's official directory
+claude plugin validate ./plugins/ecomdrive --profile directory
+claude plugin validate .
+
+# Build the ChatGPT Apps Directory ZIP (plugin.json at ZIP root)
+./chatgpt/build-zip.sh
+```

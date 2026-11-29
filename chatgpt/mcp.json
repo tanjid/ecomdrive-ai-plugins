@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ecomdrive": {
+      "url": "https://app.ecomdrivebd.com/api/v2/mcp",
+      "transport": "streamable-http"
+    }
+  }
+}

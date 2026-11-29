@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ecomdrive",
+  "version": "1.0.0",
+  "description": "Read-only access to your EcomDrive e-commerce business in Bangladesh: Approved Orders, Web Orders, sales, profit, products, stock, employee reports, and order debugging.",
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json",
+  "extensions": {
+    "com.openai": {
+      "display_name": "EcomDrive",
+      "category": "PRODUCTIVITY",
+      "privacy_policy_url": "https://www.ecomdrivebd.com/privacy-policy",
+      "terms_of_service_url": "https://www.ecomdrivebd.com/terms"
+    }
+  }
+}

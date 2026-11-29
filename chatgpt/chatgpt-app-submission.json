@@ -1,0 +1,116 @@
+{
+  "$schema": "https://developers.openai.com/apps-sdk/schemas/chatgpt-app-submission.v1.json",
+  "schema_version": 1,
+  "app_info": {
+    "display_name": "EcomDrive",
+    "subtitle": "Read-only orders, sales, profit, stock & staff reports",
+    "description": "Connect your EcomDrive e-commerce business in Bangladesh to ask plain-language questions about Approved Orders, Web Orders, sales, profit, return rates, inventory levels, top-selling products, staff performance, and order troubleshooting. All tools are strictly read-only, enforce your EcomDrive permissions on every call, mask customer phone numbers, and never return full addresses.",
+    "category": "PRODUCTIVITY"
+  },
+  "tools": {
+    "getApprovedOrderSummary": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Reads aggregated Approved Order counts for the signed-in user's active Business only.",
+        "open_world_justification": "Queries only the user's EcomDrive Business database; makes no external web or third-party calls.",
+        "destructive_justification": "Strictly read-only; never creates, updates, or deletes records."
+      }
+    },
+    "getWebOrderSummary": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Reads aggregated incoming Web Order lead counts for the active Business only.",
+        "open_world_justification": "Queries only the user's EcomDrive Business database.",
+        "destructive_justification": "Strictly read-only."
+      }
+    },
+    "getProductInventorySummary": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Reads product stock status and low/out-of-stock summaries for the active Business.",
+        "open_world_justification": "Queries only the user's EcomDrive Business database.",
+        "destructive_justification": "Strictly read-only."
+      }
+    },
+    "getProductMovementSummary": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Compares Approved Order vs Web Order product quantities for the active Business.",
+        "open_world_justification": "Queries only the user's EcomDrive Business database.",
+        "destructive_justification": "Strictly read-only."
+      }
+    },
+    "searchProductByName": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Searches the active Business's product catalog by name or SKU.",
+        "open_world_justification": "Queries only the user's EcomDrive Business database.",
+        "destructive_justification": "Strictly read-only."
+      }
+    },
+    "runVerifiedMetric": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Computes deterministic EcomDrive KPIs (sales, profit, return rate, cancellation rate, units sold, conversion) respecting financial visibility permissions.",
+        "open_world_justification": "Queries only the user's EcomDrive Business database.",
+        "destructive_justification": "Strictly read-only."
+      }
+    },
+    "getOrderFinancialTrend": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Reads daily/weekly sales and profit trend series for the active Business, gated by financial visibility permissions.",
+        "open_world_justification": "Queries only the user's EcomDrive Business database.",
+        "destructive_justification": "Strictly read-only."
+      }
+    },
+    "getEmployeeOrderReport": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Reads ranked employee order performance metrics for the active Business.",
+        "open_world_justification": "Queries only the user's EcomDrive Business database.",
+        "destructive_justification": "Strictly read-only."
+      }
+    },
+    "getProductOrdersByEmployee": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Reads per-employee order counts for a specific product in the active Business.",
+        "open_world_justification": "Queries only the user's EcomDrive Business database.",
+        "destructive_justification": "Strictly read-only."
+      }
+    },
+    "debugOrderIssue": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Inspects an Approved Order's read-only timeline and status history for troubleshooting.",
+        "open_world_justification": "Queries only the user's EcomDrive Business database.",
+        "destructive_justification": "Strictly read-only."
+      }
+    },
+    "debugWebOrderIssue": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Inspects a Web Order's read-only intake and conversion history for troubleshooting.",
+        "open_world_justification": "Queries only the user's EcomDrive Business database.",
+        "destructive_justification": "Strictly read-only."
+      }
+    },
+    "query_orders": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Lists filtered Approved Orders with masked phone numbers and no customer street addresses.",
+        "open_world_justification": "Queries only the user's EcomDrive Business database.",
+        "destructive_justification": "Strictly read-only."
+      }
+    },
+    "query_products": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Aggregates product totals and best-seller counts over filtered Approved Orders.",
+        "open_world_justification": "Queries only the user's EcomDrive Business database.",
+        "destructive_justification": "Strictly read-only."
+      }
+    }
+  }
+}
