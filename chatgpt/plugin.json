@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "ecomdrive",
+  "name": "ecomdrive-bd",
   "version": "1.0.0",
   "description": "Read-only access to your EcomDrive e-commerce store: Approved Orders, Web Orders, sales, profit, inventory, products, and order troubleshooting.",
   "author": {
