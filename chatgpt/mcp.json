@@ -3,7 +3,29 @@
   "mcpServers": {
     "ecomdrive": {
       "type": "streamable-http",
-      "url": "https://app.ecomdrivebd.com/api/v2/mcp"
+      "url": "https://app.ecomdrivebd.com/api/v2/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "provided",
+              "clientId": "wZbOkTuKMHRuCFlo",
+              "tokenEndpointAuthMethod": "client_secret_basic"
+            },
+            "authorizationServerBase": "https://clerk.app.ecomdrivebd.com",
+            "authorizationUrl": "https://clerk.app.ecomdrivebd.com/oauth/authorize",
+            "tokenUrl": "https://clerk.app.ecomdrivebd.com/oauth/token",
+            "resource": "https://app.ecomdrivebd.com/api/v2/mcp",
+            "baseScopes": [
+              "openid",
+              "email",
+              "profile",
+              "public_metadata"
+            ]
+          }
+        }
+      }
     }
   }
 }
