@@ -2,7 +2,9 @@
 
 Connect AI assistants to your EcomDrive business, read-only. Every client talks to EcomDrive's **Merchant MCP Server** (`/api/v2/mcp`).
 
-> The Merchant MCP Server is rolling out server by server. For personal tokens, check your All Orders List → MCP connection panel for your host's `/api/v2/mcp` address. For OAuth sign-in (`claude.ai` and ChatGPT), use the unified endpoint `https://app.ecomdrivebd.com/api/v2/mcp` (accounts on other EcomDrive servers are relayed automatically).
+> The Merchant MCP Server is live across all EcomDrive production servers. For OAuth sign-in (`claude.ai`, Claude Code, and ChatGPT), use the unified endpoint `https://app.ecomdrivebd.com/api/v2/mcp` (accounts on other EcomDrive servers are relayed automatically). For personal tokens (Codex CLI / custom MCP clients), copy your host's `/api/v2/mcp` address from **All Orders List → MCP**.
+
+See [`docs/CONNECT-GUIDE.md`](./docs/CONNECT-GUIDE.md) for a step-by-step merchant setup guide and starter prompts.
 
 | Client | Auth | How to connect |
 |---|---|---|
@@ -13,7 +15,7 @@ Connect AI assistants to your EcomDrive business, read-only. Every client talks 
 
 ## What the assistant can read
 
-13 strictly read-only tools covering Approved Order summaries, Web Order lead summaries, product inventory and movement summaries, product search by name/SKU, verified sales/profit/return/cancellation/conversion metrics, daily/weekly financial trends, employee order performance reports, product orders by employee, Approved/Web Order debugging, and filtered `query_orders` / `query_products` lists.
+11 strictly read-only tools covering Approved Order summaries, Web Order lead summaries, product inventory and movement summaries, product search by name/SKU, verified sales/profit/return/cancellation/conversion metrics, daily/weekly financial trends, Approved/Web Order troubleshooting, and filtered `query_orders` / `query_products` lists.
 
 It cannot approve, cancel, edit, or dispatch anything. Each call runs with the caller's own live EcomDrive permissions; cost and profit appear only when the user has financial visibility, customer phone numbers are masked, and full street addresses are never returned.
 
@@ -22,17 +24,18 @@ It cannot approve, cancel, edit, or dispatch anything. Each call runs with the c
 ```text
 .claude-plugin/marketplace.json            Claude Code marketplace manifest
 plugins/ecomdrive/                         Claude Code plugin bundle
-  .claude-plugin/plugin.json               Manifest (prompts for MCP URL and token)
-  .mcp.json                                Remote MCP server config (HTTP, Bearer token)
+  .claude-plugin/plugin.json               Manifest (v1.0.1)
+  .mcp.json                                Remote MCP server config (OAuth 2.1 → https://app.ecomdrivebd.com/api/v2/mcp)
   assets/icon.png                          512x512 plugin icon
   skills/ecomdrive-analyst/SKILL.md        EcomDrive domain terms & tool routing skill
 chatgpt/                                   ChatGPT Apps Directory package source
-  plugin.json                              Agent Plugins v1.0.0 manifest
+  plugin.json                              Agent Plugins v1.0.2 manifest
   mcp.json                                 Remote MCP server (https://app.ecomdrivebd.com/api/v2/mcp)
   chatgpt-app-submission.json              OpenAI tool safety annotations & justifications
   assets/                                  512x512 & 128x128 icons
   skills/ecomdrive-analyst/SKILL.md        Analyst skill for OAuth sign-in
   build-zip.sh                             Builds dist/ecomdrive-chatgpt-plugin.zip
+docs/CONNECT-GUIDE.md                      Merchant setup guide & starter prompts (ChatGPT, Claude, Claude Code, Codex)
 docs/DIRECTORY-SUBMISSION.md               Submission copy, golden prompts & rollout checklist
 ```
 
