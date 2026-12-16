@@ -1,26 +1,25 @@
 # EcomDrive for Claude
 
-Ask Claude about your EcomDrive business in plain language: today's orders, delivered and returned counts, sales and profit for a period, best-selling products, low stock, or why a particular order is stuck. Everything is read-only: Claude can look, but it cannot approve, cancel or edit anything.
+Ask Claude about your EcomDrive business in plain language: daily Command Center briefings, Approved Orders, Web Order lead triage with courier fraud risk, Smart Restock reorder plans, courier delivery and return audits, unsettled COD, Meta Ads ROAS, sales, profit, products, inventory, and order troubleshooting.
 
-## Install in Claude Code
+Everything is strictly read-only: Claude can inspect your live store data, but it cannot approve, cancel, edit, or dispatch anything.
 
-```bash
-claude plugin marketplace add tanjid/ecomdrive-ai-plugins
-claude plugin install ecomdrive@ecomdrive
-```
+## Connecting your EcomDrive account
 
-When prompted (or via `/mcp`), sign in with your EcomDrive account (OAuth 2.1). Your requests are routed automatically to your Business's EcomDrive server.
+Sign in with your EcomDrive account when prompted via OAuth. Requests are routed automatically to your active EcomDrive business with no extra setup.
 
-Check the connection with `/mcp`: `ecomdrive` should show as connected.
+## What you can ask
 
-## Personal token option (without the plugin)
-
-If you prefer a personal 90-day MCP token (`aol_…`), EcomDrive's All Orders List → MCP connection panel has a **Copy Claude Code command** button:
-
-```bash
-claude mcp add --transport http ecomdrive https://<your-server>.ecomdrivebd.com/api/v2/mcp --header "Authorization: Bearer aol_…"
-```
+- "Give me my EcomDrive daily Command Center briefing for today."
+- "What were our total sales, profit, and return rate over the last 7 days?"
+- "Which products need urgent restocking, and how much capital is tied up in dead stock?"
+- "Show incoming Web Orders from the last 7 days with courier delivery risk flags."
+- "Audit our courier delivery rates, top return reasons, worst districts, and unsettled COD for the last 30 days."
+- "Which Meta Ads campaigns should we scale or pause based on verified sales?"
+- "Why is order #12345 stuck?"
 
 ## Privacy and access
 
-The token reads one Business with your own EcomDrive permissions, which are rechecked on every request. Cost and profit appear only if you may see financial data. Customer phone numbers are masked and addresses are never returned. Tokens expire after 90 days and can be revoked in the same panel at any time. Privacy policy: https://www.ecomdrivebd.com/privacy-policy
+Every request runs under your own EcomDrive account permissions, rechecked live on each call. Cost, expense, COD, and profit figures appear only if your role has financial visibility in EcomDrive. Customer phone numbers are masked and full street addresses are never returned.
+
+Read our [Privacy Policy](https://www.ecomdrivebd.com/privacy-policy) and [Terms of Service](https://www.ecomdrivebd.com/terms).
