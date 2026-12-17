@@ -15,18 +15,21 @@ See [`docs/CONNECT-GUIDE.md`](./docs/CONNECT-GUIDE.md) for a step-by-step mercha
 
 ## What the assistant can read
 
-11 strictly read-only tools covering Approved Order summaries, Web Order lead summaries, product inventory and movement summaries, product search by name/SKU, verified sales/profit/return/cancellation/conversion metrics, daily/weekly financial trends, Approved/Web Order troubleshooting, and filtered `query_orders` / `query_products` lists.
+16 strictly read-only tools, 5 one-click MCP workflow prompts (`daily-briefing`, `triage-web-orders`, `restock-plan`, `return-audit`, `ad-roas-review`), and 3 live store-context resources (`ecomdrive://store/profile`, `ecomdrive://store/delivery-methods`, `ecomdrive://store/glossary`):
 
-It cannot approve, cancel, edit, or dispatch anything. Each call runs with the caller's own live EcomDrive permissions; cost and profit appear only when the user has financial visibility, customer phone numbers are masked, and full street addresses are never returned.
+- **Executive & Ops Intelligence (v1.1.0):** Command Center daily/period briefing (`get_command_center_brief`), Smart Restock & dead-stock capital plan (`get_smart_restock_plan`), incoming Web Order fraud-check triage (`list_web_orders_with_fraud_check`), courier/district/return/COD audit (`get_courier_and_return_audit`), and Meta Ads true-ROAS optimization (`getMarketingActionList`).
+- **Core Order, Inventory & Financial Reports:** Approved Order & Web Order summaries, product inventory & movement summaries, product search by name/SKU, verified sales/profit/return/cancellation/conversion metrics, daily/weekly financial trends, Approved/Web Order troubleshooting, and filtered `query_orders` / `query_products` lists.
+
+It cannot approve, cancel, edit, or dispatch anything. Each call runs with the caller's own live EcomDrive permissions; cost, expense, COD money, and profit appear only when the user has financial visibility, customer phone numbers are masked, and full street addresses are never returned.
 
 ## Repository layout
 
 ```text
 .claude-plugin/marketplace.json            Claude Code marketplace manifest
 plugins/ecomdrive/                         Claude Code plugin bundle
-  .claude-plugin/plugin.json               Manifest (v1.0.1)
+  .claude-plugin/plugin.json               Manifest (v1.1.0)
   .mcp.json                                Remote MCP server config (OAuth 2.1 → https://app.ecomdrivebd.com/api/v2/mcp)
-  assets/icon.png                          512x512 plugin icon
+  .claude-plugin/icon.png                  512x512 plugin icon
   skills/ecomdrive-analyst/SKILL.md        EcomDrive domain terms & tool routing skill
 chatgpt/                                   ChatGPT Apps Directory package source
   plugin.json                              Agent Plugins v1.0.2 manifest

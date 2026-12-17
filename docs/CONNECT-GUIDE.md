@@ -52,12 +52,13 @@ codex mcp add ecomdrive \
 
 ## Starter Prompts to Try
 
-- **Daily overview:** *"Summarize today's Approved Orders and compare with yesterday."*
+- **Daily CEO briefing (`/daily-briefing`):** *"Give me my EcomDrive Command Center briefing for today."*
+- **Smart Restock & dead stock (`/restock-plan`):** *"Which products need urgent restocking grouped by supplier, and how much cash is tied up in dead stock?"*
+- **Web Order fraud triage (`/triage-web-orders`):** *"Show our incoming Web Orders from the last 7 days with Steadfast/Pathao/RedX fraud risk scores."*
+- **Courier, return & COD audit (`/return-audit`):** *"Audit my courier delivery rates, top return reasons, worst districts, and unsettled COD over the last 30 days."*
+- **Meta Ads true-ROAS review (`/ad-roas-review`):** *"Review my Meta Ads campaigns in EcomDrive and tell me what to scale or pause."*
 - **Sales & profit trend:** *"Show my daily sales and net profit for the last 7 days."*
-- **Return & cancellation check:** *"What are my return rate and cancellation rate this month?"*
-- **Inventory health:** *"Which products are low on stock or out of stock right now?"*
 - **Best sellers:** *"What are my top 10 best-selling products over the last 30 days?"*
-- **Website leads:** *"How many Web Orders came in today, and how many are still processing or incomplete?"*
 - **Order troubleshooting:** *"Investigate why order #DCD-103 was cancelled and show its timeline."*
 
 > **Tip:** In EcomDrive, **Approved Orders** are confirmed orders used for sales, profit, return, and cancellation metrics. **Web Orders** are incoming website leads (including incomplete or unconfirmed checkouts) and are counted separately from revenue.

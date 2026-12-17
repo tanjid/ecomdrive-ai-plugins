@@ -34,9 +34,9 @@ This guide holds the production prerequisites, ready-to-paste directory listing 
 ## 2. Shared Listing Metadata
 
 - **Display Name**: `EcomDrive`
-- **Short Tagline / Subtitle**: `Read-only orders, sales, profit, stock, and staff analytics for EcomDrive stores.`
+- **Short Tagline / Subtitle**: `Read-only orders, restock, courier, Meta Ads & profit analytics for EcomDrive stores.`
 - **Description**:
-  > Connect your EcomDrive e-commerce business in Bangladesh to ask plain-language questions about Approved Orders, Web Orders, sales, profit, return rates, product inventory, best-selling products, staff performance, and order issues. Every tool is strictly read-only—the assistant cannot approve, cancel, edit, or dispatch orders. Permissions are rechecked on every call, financial metrics appear only when your EcomDrive role allows financial visibility, customer phone numbers are masked, and full street addresses are never returned.
+  > Connect your EcomDrive e-commerce business in Bangladesh to ask plain-language questions about your Command Center brief, Approved Orders, Web Orders with courier fraud scores, Smart Restock & dead stock, courier/return/COD audits, Meta Ads true-ROAS recommendations, sales, profit, product inventory, best-selling products, and order issues. Every tool is strictly read-only—the assistant cannot approve, cancel, edit, or dispatch orders. Permissions are rechecked on every call, financial metrics appear only when your EcomDrive role allows financial visibility, customer phone numbers are masked, and full street addresses are never returned.
 - **Category**: `Business` / `Productivity`
 - **Homepage**: `https://www.ecomdrivebd.com`
 - **Privacy Policy URL**: `https://www.ecomdrivebd.com/privacy-policy`
@@ -52,13 +52,15 @@ This guide holds the production prerequisites, ready-to-paste directory listing 
 ## 3. Golden Prompt Test Set (For OpenAI / Anthropic Review)
 
 ### Direct Triggers (should invoke EcomDrive tools)
-1. *"How many Approved Orders do we have today in EcomDrive, and how many are delivered vs cancelled?"* → `getApprovedOrderSummary`
+1. *"Give me my EcomDrive Command Center briefing for today."* → `get_command_center_brief`
 2. *"What were our total sales, net profit, and return rate over the last 7 days in EcomDrive?"* → `runVerifiedMetric`
 3. *"Show our daily sales and profit trend for this month in EcomDrive."* → `getOrderFinancialTrend`
-4. *"Which products are currently low on stock or out of stock in EcomDrive?"* → `getProductInventorySummary`
-5. *"Rank our employees by delivered orders and return rate for the last 7 days."* → `getEmployeeOrderReport`
-6. *"List our top 5 best-selling products this month excluding cancelled orders."* → `query_products`
-7. *"Why is order invoice `<SAMPLE_INVOICE>` stuck? Show its timeline."* → `debugOrderIssue`
+4. *"Which products need urgent restocking, grouped by supplier, and what dead stock is tying up cash?"* → `get_smart_restock_plan`
+5. *"Show our incoming Web Orders from the last 7 days with courier delivery success rates and fraud risk flags."* → `list_web_orders_with_fraud_check`
+6. *"Audit our courier delivery rates, top return reasons, worst districts, and unsettled COD over the last 30 days."* → `get_courier_and_return_audit`
+7. *"Review my Meta Ads campaigns in EcomDrive and suggest what to scale or pause over the last 30 days."* → `getMarketingActionList`
+8. *"List our top 5 best-selling products this month excluding cancelled orders."* → `query_products`
+9. *"Why is order invoice `<SAMPLE_INVOICE>` stuck? Show its timeline."* → `debugOrderIssue`
 
 ### Indirect / Conversational Triggers (should invoke EcomDrive tools)
 1. *"How did my shop do yesterday compared to this week?"* → `getApprovedOrderSummary` / `runVerifiedMetric`

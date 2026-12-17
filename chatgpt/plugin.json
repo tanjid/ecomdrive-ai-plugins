@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ecomdrive-bd",
-  "version": "1.0.2",
-  "description": "Read-only access to your EcomDrive e-commerce store: Approved Orders, Web Orders, sales, profit, inventory, products, and order troubleshooting.",
+  "version": "1.1.0",
+  "description": "Read-only access to your EcomDrive e-commerce store: Command Center brief, Approved & Web Orders with fraud check, Smart Restock, courier/return/COD audit, Meta Ads ROAS, sales, profit, and order troubleshooting.",
   "author": {
     "name": "EcomDrive",
     "url": "https://www.ecomdrivebd.com"
@@ -15,6 +15,8 @@
     "ecommerce",
     "orders",
     "inventory",
+    "restock",
+    "courier",
     "sales",
     "analytics",
     "bangladesh"
@@ -23,24 +25,26 @@
     "com.openai": {
       "interface": {
         "displayName": "EcomDrive",
-        "shortDescription": "Orders, sales & stock reports",
-        "longDescription": "Connect your EcomDrive e-commerce business to ask plain-language questions about Approved Orders, Web Orders, sales, net profit, return and cancellation rates, product inventory, best-selling products, and order troubleshooting. All tools are strictly read-only—the assistant cannot approve, cancel, edit, or dispatch orders. Your live EcomDrive permissions are checked on every call, financial metrics appear only when your role allows financial visibility, customer phone numbers are masked, and full street addresses are never returned.",
+        "shortDescription": "Orders, restock, courier & profit",
+        "longDescription": "Connect your EcomDrive e-commerce business to ask plain-language questions about your daily Command Center brief, Approved Orders, Web Orders with courier fraud scores, Smart Restock and dead-stock capital, courier delivery/return/COD audits, Meta Ads true-ROAS actions, sales, net profit, inventory, and individual order troubleshooting. All 16 tools are strictly read-only—the assistant cannot approve, cancel, edit, or dispatch orders. Your live EcomDrive permissions are checked on every call, financial metrics appear only when your role allows financial visibility, customer phone numbers are masked, and full street addresses are never returned.",
         "developerName": "EcomDrive",
         "category": "Productivity",
         "capabilities": [
-          "Summarize Approved Orders and Web Orders",
-          "Report verified sales, profit, and return metrics",
-          "Check product inventory and movement",
-          "Troubleshoot individual order timelines"
+          "Executive Command Center daily & period briefings",
+          "Smart Restock reorder plans, supplier rollups, and dead-stock capital",
+          "Web Order lead triage with Steadfast/Pathao/RedX fraud-risk scores",
+          "Courier performance, return/cancel reasons, district rates, and COD audit",
+          "Meta Ads optimization tied to verified EcomDrive sales and returns",
+          "Verified sales, profit, inventory, and order timeline troubleshooting"
         ],
         "websiteURL": "https://www.ecomdrivebd.com",
         "supportURL": "https://www.ecomdrivebd.com",
         "privacyPolicyURL": "https://www.ecomdrivebd.com/privacy-policy",
         "termsOfServiceURL": "https://www.ecomdrivebd.com/terms",
         "defaultPrompt": [
-          "How many Approved Orders and Web Orders do we have today?",
-          "Show our sales, profit, and return rate for the last 7 days.",
-          "Which products are currently low on stock or out of stock?"
+          "Give me my EcomDrive daily Command Center briefing for today.",
+          "Which products need urgent restocking, and how much cash is tied up in dead stock?",
+          "Audit my courier delivery rates, top return reasons, and unsettled COD for the last 30 days."
         ],
         "composerIcon": "./assets/icon-small.png",
         "logo": "./assets/icon-large.png"
@@ -49,34 +53,34 @@
         "test_cases": {
           "positive": [
             {
-              "description": "Summarize today's Approved Orders",
-              "prompt": "How many Approved Orders do we have today in EcomDrive, and how many are delivered vs cancelled?",
-              "tools_triggered": "getApprovedOrderSummary",
-              "expected_behavior": "Returns active Approved Order counts for today (Asia/Dhaka) broken down by delivered, returned, and cancelled statuses."
+              "description": "Executive Command Center daily brief",
+              "prompt": "Give me a complete Command Center briefing for my EcomDrive store today.",
+              "tools_triggered": "get_command_center_brief",
+              "expected_behavior": "Returns active Approved Orders, Web Order pipeline, stockout/stuck-parcel health, Watchtower alerts, and (if permitted) financial profit summary."
             },
             {
-              "description": "Calculate verified sales and return rate metrics",
-              "prompt": "What were our total sales and return rate over the last 7 days in EcomDrive?",
-              "tools_triggered": "runVerifiedMetric",
-              "expected_behavior": "Returns deterministic BDT sales and return-rate metrics for the last 7 days with clear period definitions."
+              "description": "Smart Restock & dead-stock capital plan",
+              "prompt": "Which products need urgent restocking in EcomDrive, grouped by supplier, and what dead stock do we have?",
+              "tools_triggered": "get_smart_restock_plan",
+              "expected_behavior": "Returns low/critical/out-of-stock counts, prioritized SKUs with suggested reorder quantities, supplier rollup, and dead-stock items."
             },
             {
-              "description": "Show daily sales and profit financial trend",
-              "prompt": "Show our daily sales and profit trend for this month in EcomDrive.",
-              "tools_triggered": "getOrderFinancialTrend",
-              "expected_behavior": "Returns a day-by-day sales trend (and profit when financial visibility is permitted for the signed-in user)."
+              "description": "Triage incoming Web Orders with courier fraud check",
+              "prompt": "Show our incoming Web Orders from the last 7 days with courier delivery success rates and fraud risk flags.",
+              "tools_triggered": "list_web_orders_with_fraud_check",
+              "expected_behavior": "Lists pending Web Orders with masked phone numbers, no street addresses, and courier risk tiers (HIGH_RISK, MEDIUM_RISK, LOW_RISK, NO_HISTORY)."
             },
             {
-              "description": "Check low-stock and out-of-stock inventory",
-              "prompt": "Which products are currently low on stock or out of stock in EcomDrive?",
-              "tools_triggered": "getProductInventorySummary",
-              "expected_behavior": "Returns active product inventory counts highlighting low-stock and out-of-stock SKUs."
+              "description": "Audit courier delivery rates, return reasons, and COD settlement",
+              "prompt": "Audit our courier delivery rates, top return reasons, worst districts, and unsettled COD over the last 30 days in EcomDrive.",
+              "tools_triggered": "get_courier_and_return_audit",
+              "expected_behavior": "Returns courier-wise delivery/return percentages, return and cancel reason counts, district breakdown, and unsettled COD summary."
             },
             {
-              "description": "List top-selling products excluding cancelled orders",
-              "prompt": "List our top 5 best-selling products this month excluding cancelled orders in EcomDrive.",
-              "tools_triggered": "query_products",
-              "expected_behavior": "Returns top product quantities and values with Cancelled and Pending_Cancel orders excluded."
+              "description": "Meta Ads optimization actions tied to EcomDrive profit",
+              "prompt": "Review my Meta Ads campaigns in EcomDrive and suggest what to scale or pause over the last 30 days.",
+              "tools_triggered": "getMarketingActionList",
+              "expected_behavior": "Returns ranked read-only Meta Ads optimization suggestions grounded in EcomDrive delivery, return, and margin metrics."
             }
           ],
           "negative": [
@@ -98,7 +102,7 @@
         "commerce_description": "This plugin is strictly read-only and does not sell products or process payments."
       },
       "publication": {
-        "release_notes": "Initial release with read-only EcomDrive order, sales, profit, inventory, and order troubleshooting tools."
+        "release_notes": "v1.1.0 expands EcomDrive to 16 strictly read-only tools (adding Command Center brief, Smart Restock & dead-stock plan, Web Order fraud-check triage, courier/return/COD audit, and Meta Ads optimization), 5 one-click MCP prompt workflows, and 3 live store-context resources."
       }
     }
   }

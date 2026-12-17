@@ -3,11 +3,51 @@
   "schema_version": 1,
   "app_info": {
     "display_name": "EcomDrive",
-    "subtitle": "Read-only orders, sales, profit, stock & staff reports",
-    "description": "Connect your EcomDrive e-commerce business in Bangladesh to ask plain-language questions about Approved Orders, Web Orders, sales, profit, return rates, inventory levels, top-selling products, staff performance, and order troubleshooting. All tools are strictly read-only, enforce your EcomDrive permissions on every call, mask customer phone numbers, and never return full addresses.",
+    "subtitle": "Read-only orders, restock, courier & profit reports",
+    "description": "Connect your EcomDrive e-commerce business in Bangladesh to ask plain-language questions about your Command Center brief, Approved Orders, Web Orders with courier fraud scores, Smart Restock & dead stock, courier/return/COD audits, Meta Ads ROAS, sales, net profit, inventory, top-selling products, and order troubleshooting. All tools are strictly read-only, enforce your EcomDrive permissions on every call, mask customer phone numbers, and never return full addresses.",
     "category": "PRODUCTIVITY"
   },
   "tools": {
+    "get_command_center_brief": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Reads aggregated Command Center KPIs, Web Order pipeline counts, stockout/stuck-parcel health, Watchtower alerts, and finance-gated profit for the active Business.",
+        "open_world_justification": "Queries only the user's EcomDrive Business database; makes no external calls.",
+        "destructive_justification": "Strictly read-only; never creates, updates, or deletes records."
+      }
+    },
+    "get_smart_restock_plan": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Reads Smart Restock reorder recommendations, supplier rollups, and dead-stock metrics for the active Business.",
+        "open_world_justification": "Queries only the user's EcomDrive Business database.",
+        "destructive_justification": "Strictly read-only; does not create purchase orders or adjust stock."
+      }
+    },
+    "list_web_orders_with_fraud_check": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Lists incoming Web Order leads with stored courier delivery success rates and risk tiers, with masked phone numbers and no street addresses.",
+        "open_world_justification": "Queries only the user's EcomDrive Business database and cached courier ratings.",
+        "destructive_justification": "Strictly read-only; cannot approve, cancel, or modify Web Orders."
+      }
+    },
+    "get_courier_and_return_audit": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Reads aggregated courier delivery/return rates, return/cancel reasons, district performance, and finance-gated unsettled COD summaries.",
+        "open_world_justification": "Queries only the user's EcomDrive Business database.",
+        "destructive_justification": "Strictly read-only."
+      }
+    },
+    "getMarketingActionList": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": true, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Generates advisory Meta Ads optimization recommendations from campaign metrics and EcomDrive order/product baselines without modifying Meta Ads or products.",
+        "open_world_justification": "When refreshMode is auto or force, may fetch fresh read-only ad metrics from the merchant's connected Meta Ad Account; snapshots_only queries EcomDrive's database only.",
+        "destructive_justification": "Strictly advisory and read-only; never edits campaigns, budgets, or prices."
+      }
+    },
     "getApprovedOrderSummary": {
       "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
       "justifications": {
@@ -60,22 +100,6 @@
       "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
       "justifications": {
         "read_only_justification": "Reads daily/weekly sales and profit trend series for the active Business, gated by financial visibility permissions.",
-        "open_world_justification": "Queries only the user's EcomDrive Business database.",
-        "destructive_justification": "Strictly read-only."
-      }
-    },
-    "getEmployeeOrderReport": {
-      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
-      "justifications": {
-        "read_only_justification": "Reads ranked employee order performance metrics for the active Business.",
-        "open_world_justification": "Queries only the user's EcomDrive Business database.",
-        "destructive_justification": "Strictly read-only."
-      }
-    },
-    "getProductOrdersByEmployee": {
-      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
-      "justifications": {
-        "read_only_justification": "Reads per-employee order counts for a specific product in the active Business.",
         "open_world_justification": "Queries only the user's EcomDrive Business database.",
         "destructive_justification": "Strictly read-only."
       }
