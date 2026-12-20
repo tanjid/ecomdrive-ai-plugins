@@ -49,14 +49,14 @@ Use only tools and parameters advertised by the connected server. If a store has
 
 Use the matching MCP prompt or read only its linked reference. For the first report, workspace, catalog and SQL should suffice.
 
-- [`employee-performance`](references/employee-performance.sql) — Show employee workload, current-assignee lead conversion, first response, outbound calls, talk time, cancellations and returns. Keep unknown or unassigned work separate.
-- [`lead-conversion`](references/lead-conversion.sql) — Compare COMPLETE conversion by lead source and show how many leads were reassigned.
-- [`delivered-roas`](references/delivered-roas.sql) — Check getMarketingActionList with refreshMode auto first. Compare Meta campaign spend with delivered revenue by approved date. Flag partial or missing days and do not rank incomplete campaigns.
-- [`courier-comparison`](references/courier-comparison.sql) — Compare delivery hours, return rate and unpaid COD by courier and district. Show missing financial rows.
-- [`product-profit`](references/product-profit.sql) — Compare delivered line gross margins before overhead, using recorded costs at sale. Report missing costs.
-- [`stock-restock`](references/stock-restock.sql) — Estimate 14 days of stock cover using delivered units. Flag items with unknown demand.
-- [`cash-cod`](references/cash-cod.sql) — Report current account balances and unsettled delivered or partial COD separately, across all dates.
-- [`customer-repeat-rate`](references/customer-repeat-rate.sql) — Calculate lifetime repeat rate among customers with delivered orders, separately per business.
-- [`all-business-comparison`](references/all-business-comparison.sql) — Use all_owned_businesses. Compare sales and dashboard estimated profit with one row per business and a total. Flag missing financials.
+- [`employee-performance`](references/employee-performance.md) — Show employee workload, current-assignee lead conversion, first response, outbound calls, talk time, cancellations and returns. Keep unknown or unassigned work separate.
+- [`lead-conversion`](references/lead-conversion.md) — Compare COMPLETE conversion by lead source and show how many leads were reassigned.
+- [`delivered-roas`](references/delivered-roas.md) — Check getMarketingActionList with refreshMode auto first. Compare Meta campaign spend with delivered revenue by approved date. Flag partial or missing days and do not rank incomplete campaigns.
+- [`courier-comparison`](references/courier-comparison.md) — Compare delivery hours, return rate and unpaid COD by courier and district. Show missing financial rows.
+- [`product-profit`](references/product-profit.md) — Compare delivered line gross margins before overhead, using recorded costs at sale. Report missing costs.
+- [`stock-restock`](references/stock-restock.md) — Estimate 14 days of stock cover using delivered units. Flag items with unknown demand.
+- [`cash-cod`](references/cash-cod.md) — Report current account balances and unsettled delivered or partial COD separately, across all dates.
+- [`customer-repeat-rate`](references/customer-repeat-rate.md) — Calculate lifetime repeat rate among customers with delivered orders, separately per business.
+- [`all-business-comparison`](references/all-business-comparison.md) — Use all_owned_businesses. Compare sales and dashboard estimated profit with one row per business and a total. Flag missing financials.
 
 The existing prompts `daily-briefing`, `triage-web-orders`, `restock-plan`, `return-audit` and `ad-roas-review` remain available.

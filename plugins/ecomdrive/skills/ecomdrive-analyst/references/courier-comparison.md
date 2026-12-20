@@ -1,3 +1,10 @@
+# Courier comparison
+
+Compare delivery hours, return rate and unpaid COD by courier and district. Show missing financial rows.
+
+Check the connected catalog for these views and columns before using this example. Replace the example dates with the requested Dhaka dates, including the start and excluding the end.
+
+```sql
 SELECT o."businessId",o.district,d."deliveryMethodName",count(*) AS active_orders,
   avg(extract(epoch FROM o."deliveredAt"-o."sendToCourier")/3600)
     FILTER (WHERE o."currentStatus"='Delivered' AND o."deliveredAt">=o."sendToCourier") AS delivery_hours,
@@ -10,3 +17,4 @@ LEFT JOIN mcp_read.order_financials f ON f."businessId"=o."businessId" AND f."or
 WHERE o."businessDate" >= DATE '2026-12-01' AND o."businessDate" < DATE '2027-01-01'
   AND o."currentStatus" NOT IN ('Cancelled','Pending_Cancel')
 GROUP BY 1,2,3
+```

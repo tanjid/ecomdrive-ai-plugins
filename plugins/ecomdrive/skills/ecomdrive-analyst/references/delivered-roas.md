@@ -1,3 +1,10 @@
+# Delivered ROAS
+
+Check getMarketingActionList with refreshMode auto first. Compare Meta campaign spend with delivered revenue by approved date. Flag partial or missing days and do not rank incomplete campaigns.
+
+Check the connected catalog for these views and columns before using this example. Replace the example dates with the requested Dhaka dates, including the start and excluding the end.
+
+```sql
 WITH days AS (
   SELECT generate_series(DATE '2026-12-01'::timestamp,DATE '2027-01-01'::timestamp-interval '1 day',interval '1 day')::date AS day
 ), coverage AS (
@@ -33,3 +40,4 @@ FROM gaps g LEFT JOIN (
 ) k ON k."businessId"=g."businessId"
 LEFT JOIN ads a ON a."businessId"=k."businessId" AND a."campaignId"=k."campaignId"
 LEFT JOIN revenue r ON r."businessId"=k."businessId" AND r."campaignId"=k."campaignId"
+```

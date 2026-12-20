@@ -1,3 +1,10 @@
+# Employee performance
+
+Show employee workload, current-assignee lead conversion, first response, outbound calls, talk time, cancellations and returns. Keep unknown or unassigned work separate.
+
+Check the connected catalog for these views and columns before using this example. Replace the example dates with the requested Dhaka dates, including the start and excluding the end.
+
+```sql
 WITH orders_by_person AS (
   SELECT "businessId","orderTakerId" AS employee, count(*) AS taken,
     count(*) FILTER (WHERE "currentStatus"='Delivered') AS delivered,
@@ -36,3 +43,4 @@ LEFT JOIN orders_by_person o ON o."businessId"=k."businessId" AND coalesce(o.emp
 LEFT JOIN leads l ON l."businessId"=k."businessId" AND coalesce(l.employee,'')=coalesce(k.employee,'')
 LEFT JOIN phones p ON p."businessId"=k."businessId" AND coalesce(p.employee,'')=coalesce(k.employee,'')
 ORDER BY orders_taken DESC,e."employeeId"
+```

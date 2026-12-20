@@ -1,3 +1,10 @@
+# All business comparison
+
+Use all_owned_businesses. Compare sales and dashboard estimated profit with one row per business and a total. Flag missing financials.
+
+Check the connected catalog for these views and columns before using this example. Replace the example dates with the requested Dhaka dates, including the start and excluding the end.
+
+```sql
 WITH orders_per_business AS (
   SELECT o."businessId",count(*) FILTER (WHERE o."currentStatus" NOT IN ('Returned','Pending_Return')) AS orders,
     sum(o."orderSalesValue") FILTER (WHERE o."currentStatus" NOT IN ('Returned','Pending_Return')) AS sales,
@@ -23,3 +30,4 @@ SELECT b."businessId",CASE WHEN grouping(b."businessId")=1 THEN 'Total' ELSE max
 FROM mcp_read.businesses b LEFT JOIN orders_per_business o ON o."businessId"=b."businessId"
 LEFT JOIN net n ON n."businessId"=b."businessId"
 GROUP BY ROLLUP(b."businessId") ORDER BY grouping(b."businessId"),business
+```
