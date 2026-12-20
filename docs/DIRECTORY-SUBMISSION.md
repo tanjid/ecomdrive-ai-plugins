@@ -24,7 +24,7 @@ This guide holds the production prerequisites, ready-to-paste directory listing 
      - Claude: `https://claude.ai/api/mcp/auth_callback`
 4. **Live end-to-end OAuth check**:
    - Connect `https://app.ecomdrivebd.com/api/v2/mcp` as a custom connector in `claude.ai` and ChatGPT Developer Mode.
-   - Verify login, `tools/list` (all 13 tools with titles + read-only annotations), a tool call for an `app` user, and a relayed tool call for a user on another server.
+   - Verify login, `tools/list` (all tools advertised by the connected server with titles and read-only annotations), a tool call for an `app` user, and a relayed tool call for a user on another server.
 5. **Create a non-MFA reviewer demo account**:
    - Dedicated EcomDrive Business with realistic sample Approved Orders, Web Orders, products, stock, and staff activity.
    - Demo user with `orderHub.allOrders.view` + financial visibility enabled, and **no 2FA/MFA**.
@@ -44,7 +44,7 @@ This guide holds the production prerequisites, ready-to-paste directory listing 
 - **Repository (Claude Code Plugin)**: `https://github.com/tanjid/ecomdrive-ai-plugins`
 - **Remote MCP Endpoint (Claude Connector & ChatGPT App)**: `https://app.ecomdrivebd.com/api/v2/mcp`
 - **Icons**:
-  - 512×512: `plugins/ecomdrive/assets/icon.png` / `chatgpt/assets/icon-large.png`
+  - 512×512: `plugins/ecomdrive/.claude-plugin/icon.png` / `chatgpt/assets/icon-large.png`
   - 128×128: `chatgpt/assets/icon-small.png`
 
 ---

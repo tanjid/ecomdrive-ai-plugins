@@ -8,6 +8,46 @@
     "category": "PRODUCTIVITY"
   },
   "tools": {
+    "get_workspace_context": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Lists the signed-in account’s authorized businesses, reporting permissions and Dhaka calendar.",
+        "open_world_justification": "Queries only EcomDrive reporting data.",
+        "destructive_justification": "No merchant records can be changed through this tool."
+      }
+    },
+    "get_schema_catalog": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Reads allowed reporting metadata and custom business labels.",
+        "open_world_justification": "Queries only EcomDrive reporting data.",
+        "destructive_justification": "No merchant records can be changed through this tool."
+      }
+    },
+    "run_readonly_sql": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Runs one bounded read-only SELECT against scoped reporting views.",
+        "open_world_justification": "Queries only EcomDrive reporting data.",
+        "destructive_justification": "No merchant records can be changed through this tool."
+      }
+    },
+    "run_readonly_sql_batch": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Runs up to ten named read-only reports on the same scoped snapshot.",
+        "open_world_justification": "Queries only EcomDrive reporting data.",
+        "destructive_justification": "No merchant records can be changed through this tool."
+      }
+    },
+    "get_report_status": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Checks the signed-in user’s report status and returns a permitted page after rechecking current access.",
+        "open_world_justification": "Reads only EcomDrive report results.",
+        "destructive_justification": "Cannot modify merchant records."
+      }
+    },
     "get_command_center_brief": {
       "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
       "justifications": {

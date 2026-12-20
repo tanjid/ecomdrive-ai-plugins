@@ -15,8 +15,9 @@ See [`docs/CONNECT-GUIDE.md`](./docs/CONNECT-GUIDE.md) for a step-by-step mercha
 
 ## What the assistant can read
 
-16 strictly read-only tools, 5 one-click MCP workflow prompts (`daily-briefing`, `triage-web-orders`, `restock-plan`, `return-audit`, `ad-roas-review`), and 3 live store-context resources (`ecomdrive://store/profile`, `ecomdrive://store/delivery-methods`, `ecomdrive://store/glossary`):
+Plugin 1.4.0 works with the tools advertised by the connected server. Servers running catalog 1.4.0 support 21 read-only tools, 14 report prompts and three store resources. Check the connected server’s catalog version before running a recipe. Use `get_schema_catalog` with `indexOnly` to discover permitted views, then request exact `views` or `domains` for columns.
 
+- Use `get_workspace_context` and `get_schema_catalog` to discover authorized businesses, permissions, reporting columns and status labels. Use `run_readonly_sql` for custom comparisons and `run_readonly_sql_batch` for named reports on one snapshot. Poll queued reports with `get_report_status`. The [analyst skill](plugins/ecomdrive/skills/ecomdrive-analyst/SKILL.md) links the nine SQL recipes.
 - **Executive & Ops Intelligence (v1.1.0):** Command Center daily/period briefing (`get_command_center_brief`), Smart Restock & dead-stock capital plan (`get_smart_restock_plan`), incoming Web Order fraud-check triage (`list_web_orders_with_fraud_check`), courier/district/return/COD audit (`get_courier_and_return_audit`), and Meta Ads true-ROAS optimization (`getMarketingActionList`).
 - **Core Order, Inventory & Financial Reports:** Approved Order & Web Order summaries, product inventory & movement summaries, product search by name/SKU, verified sales/profit/return/cancellation/conversion metrics, daily/weekly financial trends, Approved/Web Order troubleshooting, and filtered `query_orders` / `query_products` lists.
 
@@ -27,12 +28,12 @@ It cannot approve, cancel, edit, or dispatch anything. Each call runs with the c
 ```text
 .claude-plugin/marketplace.json            Claude Code marketplace manifest
 plugins/ecomdrive/                         Claude Code plugin bundle
-  .claude-plugin/plugin.json               Manifest (v1.1.0)
+  .claude-plugin/plugin.json               Manifest (v1.4.0)
   .mcp.json                                Remote MCP server config (OAuth 2.1 → https://app.ecomdrivebd.com/api/v2/mcp)
   .claude-plugin/icon.png                  512x512 plugin icon
   skills/ecomdrive-analyst/SKILL.md        EcomDrive domain terms & tool routing skill
 chatgpt/                                   ChatGPT Apps Directory package source
-  plugin.json                              Agent Plugins v1.0.2 manifest
+  plugin.json                              Agent Plugins v1.4.0 manifest
   mcp.json                                 Remote MCP server (https://app.ecomdrivebd.com/api/v2/mcp)
   chatgpt-app-submission.json              OpenAI tool safety annotations & justifications
   assets/                                  512x512 & 128x128 icons

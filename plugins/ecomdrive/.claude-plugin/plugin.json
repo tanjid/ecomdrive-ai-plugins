@@ -2,7 +2,7 @@
   "name": "ecomdrive",
   "displayName": "EcomDrive",
   "description": "Ask Claude about your EcomDrive business: Command Center brief, orders, Web Order fraud triage, Smart Restock, courier/return/COD audit, Meta Ads ROAS, sales, profit, and order troubleshooting. Read-only.",
-  "version": "1.1.0",
+  "version": "1.4.0",
   "author": {
     "name": "EcomDrive"
   },

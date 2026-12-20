@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ecomdrive-bd",
-  "version": "1.1.0",
+  "version": "1.4.0",
   "description": "Read-only access to your EcomDrive e-commerce store: Command Center brief, Approved & Web Orders with fraud check, Smart Restock, courier/return/COD audit, Meta Ads ROAS, sales, profit, and order troubleshooting.",
   "author": {
     "name": "EcomDrive",
@@ -26,7 +26,7 @@
       "interface": {
         "displayName": "EcomDrive",
         "shortDescription": "Orders, restock, courier & profit",
-        "longDescription": "Connect your EcomDrive e-commerce business to ask plain-language questions about your daily Command Center brief, Approved Orders, Web Orders with courier fraud scores, Smart Restock and dead-stock capital, courier delivery/return/COD audits, Meta Ads true-ROAS actions, sales, net profit, inventory, and individual order troubleshooting. All 16 tools are strictly read-only—the assistant cannot approve, cancel, edit, or dispatch orders. Your live EcomDrive permissions are checked on every call, financial metrics appear only when your role allows financial visibility, customer phone numbers are masked, and full street addresses are never returned.",
+        "longDescription": "Connect your EcomDrive e-commerce business to ask plain-language questions about your daily Command Center brief, Approved Orders, Web Orders with courier fraud scores, Smart Restock and dead-stock capital, courier delivery/return/COD audits, Meta Ads true-ROAS actions, sales, net profit, inventory, and individual order troubleshooting. Custom SQL reports can compare owned businesses. All tools are read-only. Your live EcomDrive permissions are checked on every call, financial metrics appear only when your role allows financial visibility, customer phone numbers are masked, and full street addresses are never returned.",
         "developerName": "EcomDrive",
         "category": "Productivity",
         "capabilities": [
@@ -102,7 +102,7 @@
         "commerce_description": "This plugin is strictly read-only and does not sell products or process payments."
       },
       "publication": {
-        "release_notes": "v1.1.0 expands EcomDrive to 16 strictly read-only tools (adding Command Center brief, Smart Restock & dead-stock plan, Web Order fraud-check triage, courier/return/COD audit, and Meta Ads optimization), 5 one-click MCP prompt workflows, and 3 live store-context resources."
+        "release_notes": "Version 1.4.0 adds nine SQL report recipes and guidance for reporting across owned businesses. Available views and reporting features depend on server version and account permissions."
       }
     }
   }
