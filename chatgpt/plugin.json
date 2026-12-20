@@ -25,10 +25,10 @@
     "com.openai": {
       "interface": {
         "displayName": "EcomDrive",
-        "shortDescription": "Orders, restock, courier & profit",
+        "shortDescription": "Sales, stock & profit reports",
         "longDescription": "Connect your EcomDrive e-commerce business to ask plain-language questions about your daily Command Center brief, Approved Orders, Web Orders with courier fraud scores, Smart Restock and dead-stock capital, courier delivery/return/COD audits, Meta Ads true-ROAS actions, sales, net profit, inventory, and individual order troubleshooting. Custom SQL reports can compare owned businesses. All tools are read-only. Your live EcomDrive permissions are checked on every call, financial metrics appear only when your role allows financial visibility, customer phone numbers are masked, and full street addresses are never returned.",
         "developerName": "EcomDrive",
-        "category": "Productivity",
+        "category": "Data & Analytics",
         "capabilities": [
           "Executive Command Center daily & period briefings",
           "Smart Restock reorder plans, supplier rollups, and dead-stock capital",

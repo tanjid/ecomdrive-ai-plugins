@@ -3,7 +3,7 @@
   "schema_version": 1,
   "app_info": {
     "display_name": "EcomDrive",
-    "subtitle": "Read-only orders, restock, courier & profit reports",
+    "subtitle": "Sales, stock & profit reports",
     "description": "Connect your EcomDrive e-commerce business in Bangladesh to ask plain-language questions about your Command Center brief, Approved Orders, Web Orders with courier fraud scores, Smart Restock & dead stock, courier/return/COD audits, Meta Ads ROAS, sales, net profit, inventory, top-selling products, and order troubleshooting. All tools are strictly read-only, enforce your EcomDrive permissions on every call, mask customer phone numbers, and never return full addresses.",
     "category": "PRODUCTIVITY"
   },
