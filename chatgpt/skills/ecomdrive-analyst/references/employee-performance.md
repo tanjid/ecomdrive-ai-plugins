@@ -1,6 +1,6 @@
-# Employee performance
+# Employee workload
 
-Show employee workload, current-assignee lead conversion, first response, outbound calls, talk time, cancellations and returns. Keep unknown or unassigned work separate.
+Show unranked workload records with counts of leads, conversions, orders, calls, cancellations and returns, plus response and talk times. Keep unassigned work separate. Report conversion rates at business level. Do not score, compare or rank named employees.
 
 Check the connected catalog for these views and columns before using this example. Replace the example dates with the requested Dhaka dates, including the start and excluding the end.
 
@@ -34,7 +34,9 @@ WITH orders_by_person AS (
 SELECT k."businessId",k.employee AS "employeeId",
   CASE WHEN k.employee IS NULL THEN 'Unassigned' ELSE coalesce(e."displayName",'Unknown employee') END AS "displayName",
   coalesce(l.leads,0) AS leads,
-  coalesce(l.converted,0) AS converted,l.converted::numeric/nullif(l.leads,0) AS conversion,
+  coalesce(l.converted,0) AS converted,
+  sum(coalesce(l.converted,0)) OVER (PARTITION BY k."businessId")::numeric /
+    nullif(sum(coalesce(l.leads,0)) OVER (PARTITION BY k."businessId"),0) AS business_conversion,
   l.response_seconds,coalesce(p.calls_made,0) AS calls_made,p.answered,p.talk_seconds,
   coalesce(o.taken,0) AS orders_taken,o.delivered,o.cancelled,o.returned
 FROM people k
@@ -42,5 +44,4 @@ LEFT JOIN mcp_read.employees e ON e."businessId"=k."businessId" AND e."employeeI
 LEFT JOIN orders_by_person o ON o."businessId"=k."businessId" AND coalesce(o.employee,'')=coalesce(k.employee,'')
 LEFT JOIN leads l ON l."businessId"=k."businessId" AND coalesce(l.employee,'')=coalesce(k.employee,'')
 LEFT JOIN phones p ON p."businessId"=k."businessId" AND coalesce(p.employee,'')=coalesce(k.employee,'')
-ORDER BY orders_taken DESC,e."employeeId"
 ```

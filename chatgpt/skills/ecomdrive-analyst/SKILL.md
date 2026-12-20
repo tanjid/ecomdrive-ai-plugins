@@ -1,6 +1,6 @@
 ---
 name: ecomdrive-analyst
-description: Use the EcomDrive MCP tools to answer a merchant’s questions about one or more owned businesses, including custom SQL reports, employee performance, leads, calls, sales, profit, ads, couriers, inventory and customer retention.
+description: Use the EcomDrive MCP tools to answer a merchant’s questions about one or more owned businesses, including custom SQL reports, workload counts, leads, calls, sales, profit, ads, couriers, inventory and customer retention.
 ---
 
 # EcomDrive analyst
@@ -43,13 +43,13 @@ Use only tools and parameters advertised by the connected server. If a store has
 5. Before reporting on ads, check `ad_coverage_daily` for every active account, then check campaign refresh times. For Meta use `getMarketingActionList` with `refreshMode` set to `auto` when supported. If coverage cannot be checked, say so. Flag partial or missing days. Withhold definitive ROAS for incomplete periods. Use BDT spend against BDT sales. Never infer a missing purchase currency.
 6. Supply a short `reason` with SQL. On catalog 1.4.0, for large exports use `format` set to `csv` and `maxRows` set to 5000. Pass `nextCursor` back as `cursor` with unchanged SQL, scope, page size and format. Skip subsequent headers. An expired cursor requires restarting the export. Check every batch result independently. If SQL returns a queued report, use `get_report_status` with its `jobId` and follow `nextPage` until complete. Stop if access changes or the report expires.
 7. Give the period, scope, currency, counts, date basis and caveats. Use the returned definition for each metric. Active orders exclude Cancelled and Pending_Cancel. Delivered is Delivered only. Returned includes Pending_Return. The profit calculation counts sales with financial rows and accounts for returns separately. Web orders are leads. Converted leads use COMPLETE.
-8. Respect founder, employee and finance access. Deduplicate archived and live rows by business and record ID before combining them. Never request salaries, recordings, payment details, customer contact data, street addresses or chat text. Use the customer key only for aggregate repeat-buyer analysis. Direct operational changes to the EcomDrive app.
+8. Respect founder, employee and finance access. For staff, give factual counts or team totals. Decline requests to rate or rank individuals. Deduplicate archived and live rows by business and record ID before combining them. Never request salaries, recordings, payment details, customer contact data, street addresses or chat text. Use the customer key only for aggregate repeat-buyer analysis. Direct operational changes to the EcomDrive app.
 
 ## Report prompts and SQL
 
 Use the matching MCP prompt or read only its linked reference. For the first report, workspace, catalog and SQL should suffice.
 
-- [`employee-performance`](references/employee-performance.md) — Show employee workload, current-assignee lead conversion, first response, outbound calls, talk time, cancellations and returns. Keep unknown or unassigned work separate.
+- [`employee-performance`](references/employee-performance.md) — Show unranked workload records with counts of leads, conversions, orders, calls, cancellations and returns, plus response and talk times. Keep unassigned work separate. Report conversion rates at business level. Do not score, compare or rank named employees.
 - [`lead-conversion`](references/lead-conversion.md) — Compare COMPLETE conversion by lead source and show how many leads were reassigned.
 - [`delivered-roas`](references/delivered-roas.md) — Check getMarketingActionList with refreshMode auto first. Compare Meta campaign spend with delivered revenue by approved date. Flag partial or missing days and do not rank incomplete campaigns.
 - [`courier-comparison`](references/courier-comparison.md) — Compare delivery hours, return rate and unpaid COD by courier and district. Show missing financial rows.
