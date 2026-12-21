@@ -6,12 +6,6 @@ Everything is strictly read-only: Claude can inspect your live store data, but i
 
 ## Connecting your EcomDrive account
 
-In Claude Code, install from the EcomDrive marketplace.
-
-```text
-/plugin install ecomdrive --marketplace tanjid/ecomdrive-ai-plugins
-```
-
 Sign in with your EcomDrive account when prompted via OAuth. Reports default to your active business. On servers with multi-business reporting, founders can select several owned businesses or compare them all. Employee reporting and finance require separate permissions.
 
 Reporting features depend on your server’s catalog and permissions. The analyst checks available views before using the nine included SQL recipes.
