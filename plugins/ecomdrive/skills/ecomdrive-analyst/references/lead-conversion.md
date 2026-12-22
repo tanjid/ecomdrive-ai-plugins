@@ -4,7 +4,8 @@ Compare COMPLETE conversion by lead source and show how many leads were reassign
 
 Check the connected catalog for these views and columns before using this example. Replace the example dates with the requested Dhaka dates, including the start and excluding the end.
 
-```sql
+## SQL query
+
 WITH workload AS (
   SELECT "businessId","webOrderId",count(*) AS assignments
   FROM mcp_read.lead_assignments GROUP BY 1,2
@@ -20,4 +21,3 @@ SELECT w."businessId",w."orderSource",count(*) AS leads,
 FROM scoped_leads w
 LEFT JOIN workload a ON a."businessId"=w."businessId" AND a."webOrderId"=w.web_order_id
 GROUP BY 1,2
-```
